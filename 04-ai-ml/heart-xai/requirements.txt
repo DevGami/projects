@@ -1,0 +1,35 @@
+# Core scientific stack (versions detected from environment; pin for reproducibility)
+numpy>=2.3.0
+pandas>=3.0.0
+scipy>=1.13.0
+scikit-learn>=1.8.0
+imbalanced-learn>=0.12.3
+
+# Gradient boosting
+xgboost>=2.0.0
+
+# Hyperparameter tuning
+optuna>=3.5.0
+
+# Explainability
+shap>=0.45.0
+lime>=0.2.0.1
+
+# Serialisation
+joblib>=1.4.0
+pyarrow>=17.0.0
+
+# Visualisation
+matplotlib>=3.9.0
+seaborn>=0.13.0
+
+# Distance / clustering (near-duplicates)
+gower>=0.1.2
+
+# Utilities
+pyyaml>=6.0.0
+tqdm>=4.66.0
+tabulate>=0.9.0
+
+# Testing / leakage audit
+pytest>=8.0.0

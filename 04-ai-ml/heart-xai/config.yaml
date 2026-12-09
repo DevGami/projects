@@ -1,0 +1,107 @@
+seed: 42
+
+data:
+  primary: uci920
+  benchmark: cleveland303
+  site_col: dataset            # Cleveland | Hungary | Switzerland | VA Long Beach
+  target_raw: num              # 0..4 in raw UCI
+  target_rule: "num > 0"       # binarise; log class counts before/after
+  drop_exact_duplicates: true  # after cleaning, BEFORE splitting; log the count per site
+  near_duplicate_report: true  # report only; near-dup clusters must not straddle splits
+  zero_as_missing: [chol, trestbps]   # verify per site; a real 0 is physiologically impossible
+  add_missing_indicators: true        # inside the pipeline, fitted on training data only
+  features_primary: [age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope]
+  features_benchmark: [age, sex, cp, trestbps, chol, fbs, restecg, thalach, exang, oldpeak, slope, ca, thal]
+  categorical: [sex, cp, fbs, restecg, exang, slope, ca, thal]
+  continuous: [age, trestbps, chol, thalach, oldpeak]
+
+split:
+  test_size: 0.20
+  stratify_on: [site, target]     # combined label
+  group_col: duplicate_cluster    # keep clusters on one side
+  save_to: data/splits/split_v1.json
+  hash_file: data/splits/test_indices.sha256
+
+cv:
+  n_splits: 5
+  n_repeats: 3
+  splitter: StratifiedGroupKFold   # one seed per repeat; save all folds to data/splits/folds.json
+  fold_file: data/splits/folds.json
+
+tuning:
+  library: optuna
+  sampler: TPE
+  n_trials: 40
+  objective: roc_auc
+  nested_cv_estimate: true         # honest CV estimate; inner 3-fold, 25 trials
+  stack_tuning: "reuse base-learner best params; tune only meta LR C"
+
+models:
+  primary: [rf, xgb, stack, svm, mlp, et]
+  reference: [lr, dummy]           # dummy = stratified prior
+  extras: []                       # e.g. [lgbm, catboost]; excluded from primary claims
+  stack:
+    base: [rf, xgb, lr, svm, mlp, et]
+    meta: lr
+    inner_cv: 5
+    passthrough: false
+    stack_method: predict_proba
+  imbalance:
+    default: class_weight          # or none; never SMOTE by default
+    smote_ablation: true           # separate results file, inside pipeline only
+    smote_variant: SMOTENC         # categoricals present
+
+decision:
+  default_threshold: 0.5
+  operating_point:
+    rule: "highest threshold with OOF recall >= target_recall"
+    target_recall: 0.85
+    fitted_on: train_oof_only
+
+calibration:
+  methods: [none, sigmoid, isotonic]
+  default: sigmoid                 # isotonic is a comparison only (small n)
+  cv: 5
+  fit_on: train_only
+  ece_bins: 5
+  ece_strategy: quantile
+
+metrics: [roc_auc, pr_auc, accuracy, precision, recall, specificity, f1, mcc, brier, ece, cal_slope, cal_intercept]
+bootstrap: {n: 2000, ci: 0.95, paired_model_differences: true}
+
+tiers:
+  cutoffs: [0.30, 0.60]            # from PPT; report observed event rate per tier
+  alt_cutoffs_from: train_oof_only
+
+fairness:
+  attributes: {sex: [0, 1], age_bins: [0, 50, 60, 200]}
+  source: pooled_oof             # test-set numbers are secondary
+  min_n: 30
+  min_per_class: 10
+  metrics: [recall, precision, f1, roc_auc]
+
+loho:
+  enabled: true
+  retune_inside_fold: true
+  n_trials: 20
+  sites_flag_unreliable_below_negatives: 20
+
+xai:
+  best_model_rule: "highest mean OOF ROC-AUC; if within 1 SE, prefer TreeSHAP-compatible"
+  explain_models: [rf, xgb, et, svm, mlp]        # stack only if it wins by the rule (KernelSHAP, k-means background 50)
+  shap: {aggregate_onehot_to_original: true, background: train}
+  lime: {num_samples: 5000, seed: 42, on_raw_features: true}
+  agreement: {top_k: [3, 5], rank_corr: kendall}
+  stability: {n_perturb: 30, noise_sd_frac: 0.05, lime_reseed_baseline: true}
+  n_patients: 12                   # stratified: TP, TN, FP, FN
+  pdp_features: [age, chol, trestbps, thalach, oldpeak]
+  counterfactuals: {enabled: false, library: dice, features_to_vary: [trestbps, chol], note: "what-if only, not medical advice"}
+
+optional_datasets: {enabled: false, list: [framingham, cvd70k]}
+
+outputs:
+  comparison_csv: results/model_comparison.csv
+  summary_csv: results/model_summary.csv
+  freeze_file: results/FREEZE.json
+  test_access_log: results/logs/test_access.log
+  dpi: 300
