@@ -1,0 +1,5 @@
+tier,n,positives,observed_rate
+Low (<30%),54,6,0.111
+Moderate (30%-60%),45,24,0.533
+High (>60%),85,72,0.847
+NOTE,184,102,

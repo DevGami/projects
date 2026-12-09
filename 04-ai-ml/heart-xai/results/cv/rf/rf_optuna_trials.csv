@@ -1,0 +1,41 @@
+number,value,datetime_start,datetime_complete,duration,params_rf_max_depth,params_rf_max_features,params_rf_min_samples_leaf,params_rf_n_estimators,system_attrs_tpe:relative_params:0,state
+0,0.8883946230597797,2026-09-30 17:29:54.298755,2026-09-30 17:30:02.557577,0 days 00:00:08.258822,12,sqrt,8,250,,COMPLETE
+1,0.8796918262620576,2026-09-30 17:30:02.576079,2026-09-30 17:30:06.197201,0 days 00:00:03.621122,11,0.5,7,100,,COMPLETE
+2,0.8801535614627337,2026-09-30 17:30:06.210121,2026-09-30 17:30:19.077571,0 days 00:00:12.867450,4,0.5,2,450,,COMPLETE
+3,0.8805067534625707,2026-09-30 17:30:19.087586,2026-09-30 17:30:25.994027,0 days 00:00:06.906441,5,0.5,7,250,,COMPLETE
+4,0.8872510402831358,2026-09-30 17:30:26.009469,2026-09-30 17:30:32.886711,0 days 00:00:06.877242,10,log2,2,300,,COMPLETE
+5,0.8866954051966319,2026-09-30 17:30:32.896808,2026-09-30 17:30:40.943592,0 days 00:00:08.046784,3,log2,1,350,,COMPLETE
+6,0.8776881887050557,2026-09-30 17:30:40.958477,2026-09-30 17:30:45.958955,0 days 00:00:05.000478,3,0.5,7,200,,COMPLETE
+7,0.8862511535872374,2026-09-30 17:30:45.969971,2026-09-30 17:30:48.844938,0 days 00:00:02.874967,12,sqrt,3,100,,COMPLETE
+8,0.8883163840311368,2026-09-30 17:30:48.854481,2026-09-30 17:30:56.721368,0 days 00:00:07.866887,4,log2,10,300,,COMPLETE
+9,0.870528352976849,2026-09-30 17:30:56.742726,2026-09-30 17:31:05.895200,0 days 00:00:09.152474,12,0.5,1,350,,COMPLETE
+10,0.8882457868877398,2026-09-30 17:31:05.908038,2026-09-30 17:31:17.473728,0 days 00:00:11.565690,10,sqrt,8,450,"{""rf_max_depth"": 10, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 8, ""rf_n_estimators"": 450}",COMPLETE
+11,0.8883163840311368,2026-09-30 17:31:17.484765,2026-09-30 17:31:25.670148,0 days 00:00:08.185383,4,log2,10,300,"{""rf_max_depth"": 4, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 10, ""rf_n_estimators"": 300}",COMPLETE
+12,0.8881950982176481,2026-09-30 17:31:25.685689,2026-09-30 17:31:33.873004,0 days 00:00:08.187315,8,sqrt,9,300,"{""rf_max_depth"": 8, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 9, ""rf_n_estimators"": 300}",COMPLETE
+13,0.8851990346311761,2026-09-30 17:31:33.889843,2026-09-30 17:31:37.204369,0 days 00:00:03.314526,3,log2,10,100,"{""rf_max_depth"": 3, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 10, ""rf_n_estimators"": 100}",COMPLETE
+14,0.8882877860640469,2026-09-30 17:31:37.216273,2026-09-30 17:31:43.097515,0 days 00:00:05.881242,8,log2,10,200,"{""rf_max_depth"": 8, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 10, ""rf_n_estimators"": 200}",COMPLETE
+15,0.8882198701612135,2026-09-30 17:31:43.112546,2026-09-30 17:31:49.702074,0 days 00:00:06.589528,9,sqrt,5,250,"{""rf_max_depth"": 9, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 5, ""rf_n_estimators"": 250}",COMPLETE
+16,0.8888175992849779,2026-09-30 17:31:49.719804,2026-09-30 17:31:58.789372,0 days 00:00:09.069568,5,sqrt,6,350,"{""rf_max_depth"": 5, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 6, ""rf_n_estimators"": 350}",COMPLETE
+17,0.8888058610757449,2026-09-30 17:31:58.809187,2026-09-30 17:32:10.669532,0 days 00:00:11.860345,4,sqrt,5,450,"{""rf_max_depth"": 4, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 5, ""rf_n_estimators"": 450}",COMPLETE
+18,0.8890721442831152,2026-09-30 17:32:10.687650,2026-09-30 17:32:21.739924,0 days 00:00:11.052274,5,sqrt,7,450,"{""rf_max_depth"": 5, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 7, ""rf_n_estimators"": 450}",COMPLETE
+19,0.889018643255521,2026-09-30 17:32:21.759373,2026-09-30 17:32:30.733986,0 days 00:00:08.974613,6,sqrt,6,350,"{""rf_max_depth"": 6, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 6, ""rf_n_estimators"": 350}",COMPLETE
+20,0.8891295586000248,2026-09-30 17:32:30.751062,2026-09-30 17:32:38.357204,0 days 00:00:07.606142,6,sqrt,3,300,"{""rf_max_depth"": 6, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 3, ""rf_n_estimators"": 300}",COMPLETE
+21,0.8869823834654491,2026-09-30 17:32:38.370318,2026-09-30 17:32:50.547870,0 days 00:00:12.177552,3,sqrt,9,500,"{""rf_max_depth"": 3, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 9, ""rf_n_estimators"": 500}",COMPLETE
+22,0.8882438361620703,2026-09-30 17:32:50.565664,2026-09-30 17:33:00.634780,0 days 00:00:10.069116,7,sqrt,1,400,"{""rf_max_depth"": 7, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 1, ""rf_n_estimators"": 400}",COMPLETE
+23,0.8885778891046926,2026-09-30 17:33:00.652518,2026-09-30 17:33:07.426077,0 days 00:00:06.773559,6,sqrt,3,250,"{""rf_max_depth"": 6, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 3, ""rf_n_estimators"": 250}",COMPLETE
+24,0.8891290247910939,2026-09-30 17:33:07.444009,2026-09-30 17:33:19.677277,0 days 00:00:12.233268,6,log2,5,500,"{""rf_max_depth"": 6, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 5, ""rf_n_estimators"": 500}",COMPLETE
+25,0.8881604694301035,2026-09-30 17:33:19.721952,2026-09-30 17:33:32.611402,0 days 00:00:12.889450,8,log2,6,500,"{""rf_max_depth"": 8, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 6, ""rf_n_estimators"": 500}",COMPLETE
+26,0.8823404917088261,2026-09-30 17:33:32.627609,2026-09-30 17:33:45.102608,0 days 00:00:12.474999,2,log2,5,500,"{""rf_max_depth"": 2, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 5, ""rf_n_estimators"": 500}",COMPLETE
+27,0.8877705334075918,2026-09-30 17:33:45.113317,2026-09-30 17:33:55.704265,0 days 00:00:10.590948,8,log2,6,400,"{""rf_max_depth"": 8, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 6, ""rf_n_estimators"": 400}",COMPLETE
+28,0.8888095035146025,2026-09-30 17:33:55.721200,2026-09-30 17:34:07.494549,0 days 00:00:11.773349,5,log2,8,450,"{""rf_max_depth"": 5, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 8, ""rf_n_estimators"": 450}",COMPLETE
+29,0.8869814700817545,2026-09-30 17:34:07.513125,2026-09-30 17:34:20.167388,0 days 00:00:12.654263,3,log2,2,500,"{""rf_max_depth"": 3, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 2, ""rf_n_estimators"": 500}",COMPLETE
+30,0.8889258254009024,2026-09-30 17:34:20.184712,2026-09-30 17:34:32.516748,0 days 00:00:12.332036,6,log2,3,500,"{""rf_max_depth"": 6, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 3, ""rf_n_estimators"": 500}",COMPLETE
+31,0.8889180890213666,2026-09-30 17:34:32.526604,2026-09-30 17:34:44.323689,0 days 00:00:11.797085,6,sqrt,6,450,"{""rf_max_depth"": 6, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 6, ""rf_n_estimators"": 450}",COMPLETE
+32,0.8898539498031874,2026-09-30 17:34:44.341523,2026-09-30 17:34:53.254239,0 days 00:00:08.912716,6,log2,4,350,"{""rf_max_depth"": 6, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 4, ""rf_n_estimators"": 350}",COMPLETE
+33,0.8893178439033176,2026-09-30 17:34:53.274432,2026-09-30 17:35:05.986106,0 days 00:00:12.711674,6,log2,6,500,"{""rf_max_depth"": 6, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 6, ""rf_n_estimators"": 500}",COMPLETE
+34,0.8881615055760589,2026-09-30 17:35:06.003858,2026-09-30 17:35:16.087845,0 days 00:00:10.083987,7,log2,3,400,"{""rf_max_depth"": 7, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 3, ""rf_n_estimators"": 400}",COMPLETE
+35,0.8864064940027606,2026-09-30 17:35:16.104172,2026-09-30 17:35:25.893005,0 days 00:00:09.788833,3,log2,3,400,"{""rf_max_depth"": 3, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 3, ""rf_n_estimators"": 400}",COMPLETE
+36,0.8894590580161034,2026-09-30 17:35:25.903453,2026-09-30 17:35:38.496979,0 days 00:00:12.593526,5,log2,7,500,"{""rf_max_depth"": 5, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 7, ""rf_n_estimators"": 500}",COMPLETE
+37,0.8895450073650198,2026-09-30 17:35:38.513094,2026-09-30 17:35:46.091938,0 days 00:00:07.578844,6,sqrt,1,300,"{""rf_max_depth"": 6, ""rf_max_features"": ""sqrt"", ""rf_min_samples_leaf"": 1, ""rf_n_estimators"": 300}",COMPLETE
+38,0.888388366628096,2026-09-30 17:35:46.109159,2026-09-30 17:35:58.874630,0 days 00:00:12.765471,7,log2,10,500,"{""rf_max_depth"": 7, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 10, ""rf_n_estimators"": 500}",COMPLETE
+39,0.8890603027622199,2026-09-30 17:35:58.886334,2026-09-30 17:36:08.147198,0 days 00:00:09.260864,5,log2,8,350,"{""rf_max_depth"": 5, ""rf_max_features"": ""log2"", ""rf_min_samples_leaf"": 8, ""rf_n_estimators"": 350}",COMPLETE

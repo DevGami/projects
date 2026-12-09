@@ -1,0 +1,11 @@
+{
+  "model": "et",
+  "params": {
+    "et_n_estimators": 200,
+    "et_max_depth": 6,
+    "et_min_samples_split": 8,
+    "et_min_samples_leaf": 3,
+    "et_max_features": "sqrt"
+  },
+  "seed": 42
+}

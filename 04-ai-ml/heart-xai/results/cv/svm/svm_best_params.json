@@ -1,0 +1,9 @@
+{
+  "model": "svm",
+  "params": {
+    "svm_C": 0.044121347604620956,
+    "svm_kernel": "linear",
+    "svm_gamma": "scale"
+  },
+  "seed": 42
+}

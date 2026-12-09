@@ -1,0 +1,25 @@
+model,held_out_site,n_train,n_val,n_val_pos,n_val_neg,auc,unreliable,unreliable_reason
+rf,Cleveland,491,243,111,132,0.8625,False,
+rf,Hungary,500,234,85,149,0.8786,False,
+rf,Switzerland,636,98,92,6,0.837,True,few_negatives
+rf,VA Long Beach,575,159,118,41,0.7716,False,
+xgb,Cleveland,491,243,111,132,0.8698,False,
+xgb,Hungary,500,234,85,149,0.8822,False,
+xgb,Switzerland,636,98,92,6,0.8351,True,few_negatives
+xgb,VA Long Beach,575,159,118,41,0.7619,False,
+et,Cleveland,491,243,111,132,0.8356,False,
+et,Hungary,500,234,85,149,0.8812,False,
+et,Switzerland,636,98,92,6,0.837,True,few_negatives
+et,VA Long Beach,575,159,118,41,0.7716,False,
+svm,Cleveland,491,243,111,132,0.8633,False,
+svm,Hungary,500,234,85,149,0.883,False,
+svm,Switzerland,636,98,92,6,0.8351,True,few_negatives
+svm,VA Long Beach,575,159,118,41,0.7583,False,
+mlp,Cleveland,491,243,111,132,0.7403,False,
+mlp,Hungary,500,234,85,149,0.876,False,
+mlp,Switzerland,636,98,92,6,0.7518,True,few_negatives
+mlp,VA Long Beach,575,159,118,41,0.567,False,
+lr,Cleveland,491,243,111,132,0.8703,False,
+lr,Hungary,500,234,85,149,0.8871,False,
+lr,Switzerland,636,98,92,6,0.8261,True,few_negatives
+lr,VA Long Beach,575,159,118,41,0.7445,False,

@@ -1,0 +1,13 @@
+{
+  "model": "xgb",
+  "params": {
+    "xgb_n_estimators": 500,
+    "xgb_max_depth": 2,
+    "xgb_learning_rate": 0.014406405464605993,
+    "xgb_subsample": 0.8209368249338471,
+    "xgb_colsample_bytree": 0.8863489444142719,
+    "xgb_reg_lambda": 1.8000529670643353,
+    "xgb_min_child_weight": 3
+  },
+  "seed": 42
+}

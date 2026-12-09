@@ -1,0 +1,10 @@
+{
+  "model": "rf",
+  "params": {
+    "rf_n_estimators": 350,
+    "rf_max_depth": 6,
+    "rf_min_samples_leaf": 4,
+    "rf_max_features": "log2"
+  },
+  "seed": 42
+}

@@ -1,0 +1,78 @@
+{
+  "frozen": true,
+  "timestamp": "2026-10-03T14:26:49.170142+00:00",
+  "git_commit": "unknown",
+  "config_hash": "72f4248b55a975c6de964d769bd21400ddbcc9a3e42e7806f5fcda50b920e5f7",
+  "fold_hash": "8e42ce68bf31c738b8c499b0f7afa5b70b613b29e3aee0f0c68b6210ff4b4d21",
+  "test_index_hash": "bb3fb8b6bae570b524d84d89fa41409e0eaed3ffa3ec26c7858905c0f077a500",
+  "best_params": {
+    "dummy": {},
+    "lr": {
+      "lr_C": 0.08701340149242301
+    },
+    "rf": {
+      "rf_n_estimators": 350,
+      "rf_max_depth": 6,
+      "rf_min_samples_leaf": 4,
+      "rf_max_features": "log2"
+    },
+    "xgb": {
+      "xgb_n_estimators": 500,
+      "xgb_max_depth": 2,
+      "xgb_learning_rate": 0.014406405464605993,
+      "xgb_subsample": 0.8209368249338471,
+      "xgb_colsample_bytree": 0.8863489444142719,
+      "xgb_reg_lambda": 1.8000529670643353,
+      "xgb_min_child_weight": 3
+    },
+    "stack": {
+      "stack_meta_C": 0.8492637055838678
+    },
+    "svm": {
+      "svm_C": 0.044121347604620956,
+      "svm_kernel": "linear",
+      "svm_gamma": "scale"
+    },
+    "mlp": {
+      "mlp_hidden_layer_sizes": "(64, 32)",
+      "mlp_activation": "relu",
+      "mlp_alpha": 0.0005384437940310934,
+      "mlp_learning_rate_init": 0.0012080125685293088
+    },
+    "et": {
+      "et_n_estimators": 200,
+      "et_max_depth": 6,
+      "et_min_samples_split": 8,
+      "et_min_samples_leaf": 3,
+      "et_max_features": "sqrt"
+    }
+  },
+  "default_threshold": 0.5,
+  "thresholds": {
+    "dummy": 0.5,
+    "lr": 0.42,
+    "rf": 0.44,
+    "xgb": 0.47,
+    "stack": 0.44,
+    "svm": 0.4599999999999999,
+    "mlp": 0.48,
+    "et": 0.41
+  },
+  "calibration_method": "isotonic",
+  "best_xai_model": "svm",
+  "metric_list": [
+    "roc_auc",
+    "pr_auc",
+    "accuracy",
+    "precision",
+    "recall",
+    "specificity",
+    "f1",
+    "mcc",
+    "brier",
+    "ece",
+    "cal_slope",
+    "cal_intercept"
+  ],
+  "note": "After this freeze, models, parameters, threshold, and metrics cannot change. Evaluation refuses to run if any hash differs."
+}

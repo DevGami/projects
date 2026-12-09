@@ -1,0 +1,4 @@
+model,metric,value,p_value,k
+et,kendall_tau,0.7455,0.0008,all
+et,jaccard_top3,1.0,,3
+et,jaccard_top5,0.6667,,5

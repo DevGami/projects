@@ -1,0 +1,2 @@
+model,oof_auc,tuning_auc_optimistic,nested_cv_mean_auc,nested_cv_std_auc,operating_threshold,note
+dummy,0.5108985141575554,,,,0.5,OOF AUC uses all 15 folds; repeats are not independent.

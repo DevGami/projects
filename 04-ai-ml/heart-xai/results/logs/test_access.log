@@ -1,0 +1,15 @@
+{"timestamp": "2026-10-03T14:27:24Z", "purpose": "final_eval", "model": "rf", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:27:24Z", "purpose": "final_eval", "model": "xgb", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:27:24Z", "purpose": "final_eval", "model": "stack", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:27:24Z", "purpose": "final_eval", "model": "svm", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:27:24Z", "purpose": "final_eval", "model": "mlp", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:27:24Z", "purpose": "final_eval", "model": "et", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:27:24Z", "purpose": "final_eval", "model": "lr", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:28:41Z", "purpose": "final_eval", "model": "rf", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:28:42Z", "purpose": "final_eval", "model": "xgb", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:28:42Z", "purpose": "final_eval", "model": "stack", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:28:43Z", "purpose": "final_eval", "model": "svm", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:28:43Z", "purpose": "final_eval", "model": "mlp", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:28:43Z", "purpose": "final_eval", "model": "et", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:28:43Z", "purpose": "final_eval", "model": "lr", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-10-03T14:28:43Z", "purpose": "final_eval", "model": "dummy", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
