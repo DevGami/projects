@@ -2,6 +2,8 @@
 
 A reproducible, leakage-free machine learning and Explainable AI (XAI) framework for binary **Coronary Artery Disease (CAD)** risk prediction (`num > 0`) on the merged four-site **UCI Heart Disease** cohort (**920 raw records → 918 deduplicated records across 11 interoperable clinical features**).
 
+**[Live interactive demo](https://heart-xai.streamlit.app)**: score a patient with any frozen model and see the SHAP explanation.
+
 ![Heart-XAI End-to-End System Architecture](docs/fig1_system_architecture.png)
 
 ---
@@ -151,6 +153,8 @@ python run_experiment.py --stage all --approved-g1 --approved-freeze
 ```
 
 ### 4. Interactive Demo (Streamlit)
+**Live demo:** https://heart-xai.streamlit.app
+
 ```bash
 streamlit run app.py
 ```
