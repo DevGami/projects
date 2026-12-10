@@ -125,7 +125,7 @@ A reproducible, leakage-free machine learning and Explainable AI (XAI) framework
 cd 04-ai-ml/heart-xai
 python -m venv .venv
 # Windows: .venv\Scripts\activate | Linux/macOS: source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r requirements.txt   # exact pinned versions (Python 3.13)
 ```
 
 ### 2. Run Leakage Audit & Verification Checks
