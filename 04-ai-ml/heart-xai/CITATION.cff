@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "Heart-XAI: Leakage-Safe, Multi-Model Framework for Explainable Heart Disease Prediction"
+type: software
+authors:
+  - family-names: Gami
+    given-names: Dev
+  - family-names: Jha
+    given-names: Manas
+repository-code: "https://github.com/DevGami/projects/tree/main/04-ai-ml/heart-xai"
+url: "https://heart-xai.streamlit.app"
