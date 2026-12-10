@@ -41,7 +41,7 @@ models:
   reference: [lr, dummy]           # dummy = stratified prior
   extras: []                       # e.g. [lgbm, catboost]; excluded from primary claims
   stack:
-    base: [rf, xgb, lr, svm, mlp, et]
+    base: [rf, xgb, lr, svm, mlp, et]   # NOTE: frozen stack uses only rf+xgb+lr bases (see make_pipeline / LIMITATIONS.md). Value kept as-is: editing it would change the frozen config_hash.
     meta: lr
     inner_cv: 5
     passthrough: false

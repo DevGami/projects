@@ -25,10 +25,16 @@ This file logs limitations discovered during the experiment. Updated as stages c
 - LIME operates on raw features; SHAP on transformed features. Jaccard/Kendall τ agreement is computed after aggregating SHAP one-hot columns back to original feature names.
 - Correlated features (e.g., slope × oldpeak) mean SHAP credit assignment is ambiguous. PDP/ICE plots include a note on this.
 - Do not make medical claims from XAI outputs.
+- **KernelSHAP run-to-run variance**: XGB, SVM and MLP use KernelSHAP. XGB is included because interventional TreeSHAP does not support its categorical splits. The committed SHAP and agreement outputs, which the paper and report use, came from an unseeded run (`nsamples=200`, 12 patients). A re-run on 2026-12-10 kept `cp` and `exang` as the top two features for every model, but features with near-tied values swapped ranks. For example, MLP `sex` vs `chol` differed by 0.0001 mean |SHAP|. That shifted the agreement metrics: MLP Kendall τ 0.855→0.782 and Jaccard@3 1.0→0.5; SVM Jaccard@5 0.429→0.667; XGB τ 0.673→0.709. LIME, PDP/ICE, stability and all test metrics reproduced exactly. `xai.py` now seeds KernelSHAP (`np.random.seed(42)`), so future runs are deterministic but will not match the committed unseeded values bit-for-bit. Treat single-run SHAP–LIME agreement figures as approximate.
 
 ## Stack model
 - **OOF AUC is optimistically biased for stack**: RF and XGB run `nested_cv_estimate()` (inner tuning on a subset, outer evaluation on held-out folds). Stack skips nested CV; its OOF AUC reuses base-model params tuned on the same folds, introducing selection bias. **Do not rank stack against RF or XGB on OOF AUC alone.** Final model comparison is on the held-out test set with bootstrap CIs, which is unbiased.
 - **Inner folds in StackingClassifier are not cluster-aware**: `StackingClassifier(cv=5)` uses plain stratified 5-fold CV internally when generating out-of-fold meta-features during each outer `.fit()` call. These inner folds are unaware of near-duplicate clusters. This does not affect the test set (the outer train/test boundary is enforced by our split), but can make meta-features slightly optimistic, inflating stack OOF AUC marginally. Reported as a known limitation.
+
+- **Stack base learners**: `config.yaml` lists six stack bases, but the frozen stack (`results/models/stack_train_fit.joblib`) uses three: RF, XGB and LR. All reported stack results come from this 3-base model. The config value was left unchanged because editing it would change the frozen `config_hash`.
+
+## Provenance
+- `FREEZE.json` records `git_commit: "unknown"` because the freeze ran from a copy of the code outside git (Oct 3, 2026). The `config_hash`, `fold_hash` and `test_index_hash` digests still verify on a clean checkout (`verify_freeze`). The frozen models in `results/models/` reproduce `model_comparison.csv` when you run `python run_experiment.py --stage evaluate`.
 
 ## Literature comparison
 - P1 (Sethi et al.): 96.07% accuracy from a duplicate-augmented dataset — not comparable.

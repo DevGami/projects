@@ -69,6 +69,8 @@ A reproducible, leakage-free machine learning and Explainable AI (XAI) framework
 
 ## Explainability (SHAP, LIME, Agreement & 30-Seed Stability)
 
+*KernelSHAP models (MLP, SVM, XGB) show some run-to-run variance in the agreement columns; see [`LIMITATIONS.md`](LIMITATIONS.md).*
+
 | Model | Top-5 SHAP Features | Top-5 LIME Features | Kendall `τ` (`p`-val) | Jaccard `@3` / `@5` | 30-Seed LIME Stability (Mean IQR) |
 |---|---|---|---:|---:|---:|
 | **MLP** | `cp`, `exang`, `sex`, `chol`, `oldpeak` | `cp`, `exang`, `sex`, `oldpeak`, `thalach` | **0.8545** (`0.0000`) | **1.000** / 0.667 | **1.000** (`0.0104`) |
@@ -77,7 +79,7 @@ A reproducible, leakage-free machine learning and Explainable AI (XAI) framework
 | **XGB** | `cp`, `exang`, `sex`, `chol`, `oldpeak` | `cp`, `sex`, `exang`, `oldpeak`, `thalach` | 0.6727 (`0.0031`) | **1.000** / 0.667 | 0.997 (`0.0111`) |
 | **SVM** | `cp`, `exang`, `chol`, `sex`, `oldpeak` | `cp`, `exang`, `sex`, `slope`, `fbs` | 0.6727 (`0.0031`) | 0.500 / 0.429 | 0.923 (`0.0094`) |
 
-| KernelSHAP — MLP | KernelSHAP — Linear SVM | TreeSHAP Comparison (RF vs. XGB) | PDP / ICE — ST Depression (`oldpeak`, MLP) |
+| KernelSHAP — MLP | KernelSHAP — Linear SVM | SHAP Comparison (RF TreeSHAP vs. XGB KernelSHAP) | PDP / ICE — ST Depression (`oldpeak`, MLP) |
 |:---:|:---:|:---:|:---:|
 | ![SHAP MLP](results/figures/xai/shap_mlp_bar.png) | ![SHAP SVM](results/figures/xai/shap_svm_bar.png) | ![SHAP Comparison](results/figures/xai/shap_comparison.png) | ![PDP MLP Oldpeak](results/figures/xai/pdp_mlp_oldpeak.png) |
 
@@ -147,6 +149,28 @@ python run_experiment.py --stage explain
 # Or full end-to-end reproduction from raw UCI data (with human gate approvals)
 python run_experiment.py --stage all --approved-g1 --approved-freeze
 ```
+
+### 4. Interactive Demo (Streamlit)
+```bash
+streamlit run app.py
+```
+Enter a patient's 11 clinical features, choose a frozen model, and see the CAD probability, the decision at the frozen threshold `t*`, the risk tier, and a per-patient KernelSHAP explanation. Research demo only, not a medical device.
+
+---
+
+## Repository Layout
+
+| Path | Contents |
+|---|---|
+| `src/` | Data loading/audit/split, preprocessing pipeline, training, evaluation, XAI, fairness, LOHO, freeze |
+| `run_experiment.py` | Stage orchestrator (`data → split → tune → freeze → evaluate → explain`) |
+| `config.yaml` | Protocol configuration (hashed into `FREEZE.json`) |
+| `data/` | Raw UCI files, cleaned cohort, locked split and fold indices |
+| `results/` | `FREEZE.json`, frozen models, CV studies, metrics, fairness, LOHO, XAI outputs, figures |
+| `docs/` | Architecture and summary figures used in this README |
+| `tests/` | 22 leakage and governance tests |
+| `app.py` | Streamlit demo |
+| `LIMITATIONS.md`, `decision_log.md`, `ARCHITECTURE.md` | Known limitations, protocol decisions, design notes |
 
 ---
 

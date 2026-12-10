@@ -13,3 +13,11 @@
 {"timestamp": "2026-10-03T14:28:43Z", "purpose": "final_eval", "model": "et", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
 {"timestamp": "2026-10-03T14:28:43Z", "purpose": "final_eval", "model": "lr", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
 {"timestamp": "2026-10-03T14:28:43Z", "purpose": "final_eval", "model": "dummy", "caller": "src/evaluation/evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-12-10T17:20:25Z", "purpose": "final_eval", "model": "rf", "caller": "D:\\Minor Project\\repo\\04-ai-ml\\heart-xai\\src\\evaluation\\evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-12-10T17:20:25Z", "purpose": "final_eval", "model": "xgb", "caller": "D:\\Minor Project\\repo\\04-ai-ml\\heart-xai\\src\\evaluation\\evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-12-10T17:20:25Z", "purpose": "final_eval", "model": "stack", "caller": "D:\\Minor Project\\repo\\04-ai-ml\\heart-xai\\src\\evaluation\\evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-12-10T17:20:25Z", "purpose": "final_eval", "model": "svm", "caller": "D:\\Minor Project\\repo\\04-ai-ml\\heart-xai\\src\\evaluation\\evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-12-10T17:20:25Z", "purpose": "final_eval", "model": "mlp", "caller": "D:\\Minor Project\\repo\\04-ai-ml\\heart-xai\\src\\evaluation\\evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-12-10T17:20:25Z", "purpose": "final_eval", "model": "et", "caller": "D:\\Minor Project\\repo\\04-ai-ml\\heart-xai\\src\\evaluation\\evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-12-10T17:20:25Z", "purpose": "final_eval", "model": "lr", "caller": "D:\\Minor Project\\repo\\04-ai-ml\\heart-xai\\src\\evaluation\\evaluate.py:382:run_evaluation", "n_test_rows": 184}
+{"timestamp": "2026-12-10T17:20:25Z", "purpose": "final_eval", "model": "dummy", "caller": "D:\\Minor Project\\repo\\04-ai-ml\\heart-xai\\src\\evaluation\\evaluate.py:382:run_evaluation", "n_test_rows": 184}

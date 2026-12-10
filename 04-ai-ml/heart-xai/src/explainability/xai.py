@@ -86,6 +86,7 @@ def _run_shap(
                 lambda x: clf.predict_proba(pd.DataFrame(x, columns=feature_names_out))[:, 1],
                 shap.sample(X_bg_df, min(100, len(X_bg_df))),
             )
+            np.random.seed(42)  # KernelSHAP coalition sampling uses the global RNG; seed for run-to-run determinism
             shap_vals = explainer.shap_values(X_exp_df, nsamples=200)
 
     # DataFrame of SHAP values per patient per transformed feature
