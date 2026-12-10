@@ -4,6 +4,10 @@ A reproducible, leakage-free machine learning and Explainable AI (XAI) framework
 
 **[Live interactive demo](https://heart-xai.streamlit.app)**: score a patient with any frozen model and see the SHAP explanation.
 
+**At a glance:** on a SHA-256-locked holdout of 184 patients, the best model (MLP) reaches **ROC-AUC 0.884 [0.830, 0.931]** and **80.4% accuracy**. All seven model families fall within overlapping confidence intervals (ROC-AUC 0.866–0.884). That is well below the 95–97% accuracy often reported for this dataset, because duplicate leakage and pre-split resampling are removed here. Chest pain type, exercise angina, sex and ST depression drive predictions across SHAP and LIME.
+
+**Contents:** [Highlights](#key-highlights) · [Cohort](#multi-site-cohort-audit--exploratory-analysis) · [Results](#locked-holdout-test-results-n--184-2000-bootstrap-95-cis) · [Explainability](#explainability-shap-lime-agreement--30-seed-stability) · [Fairness & LOHO](#subgroup-fairness--leave-one-hospital-out-loho-audits) · [Quick start](#quick-start--reproduction) · [Layout](#repository-layout)
+
 ![Heart-XAI End-to-End System Architecture](docs/fig1_system_architecture.png)
 
 ---
@@ -14,14 +18,16 @@ A reproducible, leakage-free machine learning and Explainable AI (XAI) framework
 - **22 Automated Leakage & Adversarial Audit Tests:** Verified in [`tests/test_leakage.py`](tests/test_leakage.py), including synthetic positive-control traps (1-NN memorizing leaky baseline) and a `Pipeline.fit` OOF spy assertion proving validation rows never leak into fold preprocessing or model training.
 - **7 Model Families + Stratified Dummy Baseline:** Benchmarks Logistic Regression (`lr`), Linear SVM with Platt scaling (`svm`), Random Forest (`rf`), Extra Trees (`et`), XGBoost (`xgb`), Multilayer Perceptron (`mlp`), and a 3-base Stacking Ensemble (`stack`) tuned over 15 shared CV folds (`5-fold × 3-repeat StratifiedGroupKFold`) with 40 Optuna TPE trials and verified via Nested CV (`15 × 3 × 25`).
 - **Clinical Sensitivity Thresholding (`Recall >= 0.85`):** Decision thresholds `t*` are frozen exclusively on out-of-fold probabilities (`t* ∈ [0.41, 0.48]`) to guard against missed CAD cases rather than defaulting to `0.50`.
-- **Cryptographic Protocol Freeze (`FREEZE.json`):** Locks SHA-256 digests (`config_hash`, `fold_hash`, `test_index_hash`), hyperparameters, thresholds, and all 12 metrics before holdout test evaluation.
+- **Cryptographic Protocol Freeze (`FREEZE.json`):** Locks SHA-256 digests (`config_hash`, `fold_hash`, `test_index_hash`), hyperparameters, thresholds, calibration method, and the list of 12 reported metrics before the holdout test set is ever scored. Evaluation refuses to run if any hash has changed.
 - **Dual XAI, Subgroup Fairness & Cross-Site Generalization:** Combines TreeSHAP/KernelSHAP (aggregated back from one-hot dummies to the 11 parent predictors), LIME (`5,000` samples), Kendall `τ` agreement, 30-seed LIME stability, PDP/ICE profiles, OOF Sex/Age fairness audits, and Leave-One-Hospital-Out (LOHO) external validation.
 
 ![Fold-Isolated Preprocessing Pipeline and OOF Flow](docs/fig2_pipeline_oof_flow.png)
 
 ---
 
-## Multi-Site Cohort Audit & Exploratory Analysis (`N = 734` Train)
+## Multi-Site Cohort Audit & Exploratory Analysis
+
+*Full audited cohort (N = 918) before the train/test split. The figures below use the training split only (N = 734).*
 
 | Clinical Site | Raw N | Audited N | CAD Positive / Negative (Prevalence) | Impossible Zeros Fixed (`-> NaN`) |
 |---|---:|---:|---|---|
@@ -54,7 +60,7 @@ A reproducible, leakage-free machine learning and Explainable AI (XAI) framework
 | **XGB** | 0.888 | `0.886 ± 0.020` | 0.47 | 0.866 `[0.811, 0.914]` | 0.881 | 0.766 | 0.824 | 0.695 | 0.796 | 0.525 | 0.148 | 0.038 |
 | **Dummy** | 0.511 | `—` *(baseline)* | 0.50 | 0.511 `[0.438, 0.583]` | 0.560 | 0.522 | 0.608 | 0.415 | 0.585 | 0.023 | 0.478 | 0.478 |
 
-- **Statistical Equivalence Band ([`paired_differences.csv`](results/metrics/paired_differences.csv)):** Across 45 paired 2,000-bootstrap model comparisons (`ROC-AUC`, `Recall`, `Brier`), only 3 pairs exclude zero (`XGB` vs `MLP` ROC-AUC `-0.018 [-0.036, -0.002]`, `XGB` vs `Stack` ROC-AUC `-0.012 [-0.024, -0.001]`, `XGB` vs `MLP` Brier `+0.012 [0.001, 0.022]`), showing all top models sit in an overlapping band once leakage is removed.
+- **Statistical Equivalence Band ([`paired_differences.csv`](results/metrics/paired_differences.csv)):** Across 45 paired 2,000-bootstrap model comparisons (`ROC-AUC`, `Recall`, `Brier`), only 3 pairs exclude zero (`XGB` vs `MLP` ROC-AUC `-0.018 [-0.036, -0.002]`, `XGB` vs `Stack` ROC-AUC `-0.012 [-0.024, -0.001]`, `XGB` vs `MLP` Brier `+0.012 [0.001, 0.022]`), showing all top models sit in an overlapping band once leakage is removed. These CIs are not adjusted for multiple comparisons, so even these 3 differences are weak evidence.
 - **Clinical Risk Tiers ([`tier_table.csv`](results/metrics/tier_table.csv), RF):** Low Risk (`<30%`): `54` patients, `6` positive (`11.1%`); Moderate Risk (`30–60%`): `45` patients, `24` positive (`53.3%`); High Risk (`>60%`): `85` patients, `72` positive (`84.7%`).
 
 | ROC Curves (`N = 184`) | Precision-Recall Curves (`N = 184`) | Calibration Curves (`N = 184`) |
@@ -113,10 +119,10 @@ A reproducible, leakage-free machine learning and Explainable AI (XAI) framework
 
 ## Conclusions & Key Takeaways
 
-1. **Data Hygiene Over Inflated Headline Scores:** Enforcing duplicate-cluster isolation, zero removal, and fold-isolated preprocessing reduces unrealistic literature-reported accuracies (`~95–97%` caused by pre-split SMOTE/duplicate leakage) to an honest, generalizable `~80.4%` (`ROC-AUC = 0.884`).
+1. **Data Hygiene Over Inflated Headline Scores:** With duplicate-cluster isolation, zero removal and fold-isolated preprocessing, test accuracy is `~80%` (`ROC-AUC = 0.884`). Prior work on this data reports `~95–97%`, which is likely inflated by duplicated records or by oversampling before the split (see [`LIMITATIONS.md`](LIMITATIONS.md#literature-comparison)).
 2. **Thresholding Protects Screening Sensitivity:** Shifting cutoffs via OOF (`t* ∈ [0.41, 0.48]`) boosts Stacking Recall to `0.863` and RF Recall to `0.853` on the locked test vault without ever leaking test samples.
-3. **Clinically Validated Transparency:** SHAP and LIME consistently highlight chest pain type (`cp`), exercise-induced angina (`exang`), `sex`, and ST depression (`oldpeak`) with `1.000` 30-seed Top-3 LIME stability across RF, ET, and MLP.
-4. **Deployment Guardrails Required:** Single global thresholds induce a 10–19 percentage point sensitivity drop for female and `<50` patients despite near-identical subgroup ROC-AUC, and cross-site transfer degrades on VA Long Beach (`MLP 0.5670`), motivating subgroup-stratified thresholding and local recalibration before clinical deployment.
+3. **Consistent, Stable Explanations:** SHAP and LIME consistently highlight chest pain type (`cp`), exercise-induced angina (`exang`), `sex`, and ST depression (`oldpeak`) with `1.000` 30-seed Top-3 LIME stability across RF, ET, and MLP.
+4. **Deployment Guardrails Required:** With a single global threshold, out-of-fold recall is 8–18 percentage points lower for female and `<50` patients than overall despite near-identical subgroup ROC-AUC, and cross-site transfer degrades on VA Long Beach (`MLP 0.5670`), motivating subgroup-stratified thresholding and local recalibration before clinical deployment.
 
 ---
 
@@ -175,6 +181,13 @@ Enter a patient's 11 clinical features, choose a frozen model, and see the CAD p
 | `tests/` | 22 leakage and governance tests |
 | `app.py` | Streamlit demo |
 | `LIMITATIONS.md`, `decision_log.md`, `ARCHITECTURE.md` | Known limitations, protocol decisions, design notes |
+
+---
+
+## Data, License & Disclaimer
+
+- **Data:** [UCI Heart Disease dataset](https://archive.ics.uci.edu/dataset/45/heart+disease) (Janosi, Steinbrunn, Pfisterer & Detrano, 1988). Only the four `processed.*.data` files are used; provenance and SHA-256 checksums are in [`data/raw/SOURCE.md`](data/raw/SOURCE.md). The dataset is licensed CC BY 4.0.
+- **Disclaimer:** this is a research and educational project. It is not a medical device and must not be used for clinical decisions.
 
 ---
 
